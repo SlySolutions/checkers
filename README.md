@@ -3,7 +3,7 @@
 **Play checkers (international draughts) against the computer, in the browser.**
 A single HTML file: no account, no cookies, no analytics, and nothing is sent to anyone. Can be installed as an app and works offline. Dutch and English.
 
-Status: built and tested locally on 18 December 2026, not live yet. Planned address: **https://slysolutions.nl/checkers/**.
+Live: **https://slysolutions.nl/checkers/** (since 18 December 2026).
 
 *Nederlands: zie [README.nl.md](README.nl.md). Design decisions (Dutch): [docs/BESLISSINGEN.md](docs/BESLISSINGEN.md).*
 
@@ -59,7 +59,7 @@ What the browser does fetch, and only from slysolutions.nl itself: the page (`in
 
 ## Install and offline
 
-Open the page and choose "Install" (Chrome, Edge) or "Add to Home Screen" (iPhone, Android). SlyCheckers then opens in its own window with its own icon.
+Open https://slysolutions.nl/checkers/ and choose "Install" (Chrome, Edge) or "Add to Home Screen" (iPhone, Android). SlyCheckers then opens in its own window, with a king (two stacked men) as its icon.
 
 After the first visit the app also works without a connection. A service worker (`sw.js`) keeps a copy of the page and shows it at once; in the background it fetches the page again, and if that one is newer a button "Load new version" appears. It never reloads by itself, so a game in progress is not interrupted.
 
@@ -87,7 +87,7 @@ python3 src/build.py
 python3 src/make_og.py
 ```
 
-`build.py` reads `src/app_template.html`, inlines the fonts, the logo, `engine.js` and `app.js`, computes the CSP hashes and writes `site/checkers/index.html`. `make_og.py` writes the share image `site/checkers/og-image.png` (needs Pillow). `make_icon.py` writes the icon (`src/icon-tab.png` for the browser tab, `src/icon-touch.png` for a shortcut on a phone; Pillow as well); `build.py` inlines both in the page as data URLs. `make_icon.py` also writes the three icons of the installed app to `site/checkers/`. `manifest.webmanifest`, `sw.js` and `.htaccess` in `site/checkers/` are written by hand. The `.htaccess` also sends `Permissions-Policy` (location, camera, microphone and the like are switched off for this app), `X-Content-Type-Options` and `Referrer-Policy`. After a change to the icon run `make_icon.py` first, then `build.py`. Deploy: upload the files in `site/checkers/` to `public_html/checkers/` (after a change to the page only `index.html`).
+`build.py` reads `src/app_template.html`, inlines the fonts, the logo, `engine.js` and `app.js`, computes the CSP hashes and writes `site/checkers/index.html`. `make_og.py` writes the share image `site/checkers/og-image.png` (needs Pillow). `make_icon.py` writes the icon, a king as two stacked men (`src/icon-tab.png` for the browser tab, `src/icon-touch.png` for a shortcut on a phone; Pillow as well); `build.py` inlines both in the page as data URLs. `make_icon.py` also writes the three icons of the installed app to `site/checkers/`. `manifest.webmanifest`, `sw.js` and `.htaccess` in `site/checkers/` are written by hand. The `.htaccess` also sends `Permissions-Policy` (location, camera, microphone and the like are switched off for this app), `X-Content-Type-Options` and `Referrer-Policy`. After a change to the icon run `make_icon.py` first, then `build.py`. Deploy: upload the files in `site/checkers/` to `public_html/checkers/` (after a change to the page only `index.html`).
 
 ## License
 

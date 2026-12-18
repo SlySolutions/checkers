@@ -3,7 +3,7 @@
 **Dammen tegen de computer, in de browser.**
 Eén HTML-bestand: geen account, geen cookies, geen statistieken en er wordt niets naar wie dan ook gestuurd. Te installeren als app en werkt offline. Nederlands en Engels.
 
-Status: gebouwd en lokaal getest op 18 december 2026, nog niet live. Beoogd adres: **https://slysolutions.nl/checkers/**.
+Live: **https://slysolutions.nl/checkers/** (sinds 18 december 2026).
 
 *English: see [README.md](README.md). Ontwerpkeuzes: [docs/BESLISSINGEN.md](docs/BESLISSINGEN.md).*
 
@@ -59,7 +59,7 @@ Wat de browser wel ophaalt, en alleen bij slysolutions.nl zelf: de pagina (`inde
 
 ## Installeren en offline
 
-Open de pagina en kies "Installeren" (Chrome, Edge) of "Zet op beginscherm" (iPhone, Android). SlyCheckers opent dan in een eigen venster met een eigen pictogram.
+Open https://slysolutions.nl/checkers/ en kies "Installeren" (Chrome, Edge) of "Zet op beginscherm" (iPhone, Android). SlyCheckers opent dan in een eigen venster, met een dam (twee gestapelde schijven) als pictogram.
 
 Na het eerste bezoek werkt de app ook zonder verbinding. Een service worker (`sw.js`) bewaart een kopie van de pagina en toont die meteen; op de achtergrond haalt hij de pagina opnieuw op, en is die nieuwer, dan verschijnt een knop "Nieuwe versie laden". Hij herlaadt nooit uit zichzelf, dus een lopende partij wordt niet onderbroken.
 
@@ -87,7 +87,7 @@ python3 src/build.py
 python3 src/make_og.py
 ```
 
-`build.py` leest `src/app_template.html`, zet de lettertypen, het logo, `engine.js` en `app.js` erin, berekent de CSP-hashes en schrijft `site/checkers/index.html`. `make_og.py` schrijft de deelafbeelding `site/checkers/og-image.png` (heeft Pillow nodig). `make_icon.py` schrijft het pictogram (`src/icon-tab.png` voor het tabblad, `src/icon-touch.png` voor een snelkoppeling op een telefoon; ook Pillow); `build.py` zet beide als data-URL in de pagina. `make_icon.py` schrijft ook de drie pictogrammen van de geïnstalleerde app naar `site/checkers/`. `manifest.webmanifest`, `sw.js` en `.htaccess` in `site/checkers/` zijn met de hand geschreven. De `.htaccess` stuurt ook `Permissions-Policy` (locatie, camera, microfoon en dergelijke staan uit voor deze app), `X-Content-Type-Options` en `Referrer-Policy`. Na een wijziging aan het pictogram eerst `make_icon.py` draaien, dan `build.py`. Uitrollen: de bestanden in `site/checkers/` uploaden naar `public_html/checkers/` (na een wijziging aan de pagina alleen `index.html`).
+`build.py` leest `src/app_template.html`, zet de lettertypen, het logo, `engine.js` en `app.js` erin, berekent de CSP-hashes en schrijft `site/checkers/index.html`. `make_og.py` schrijft de deelafbeelding `site/checkers/og-image.png` (heeft Pillow nodig). `make_icon.py` schrijft het pictogram, een dam als twee gestapelde schijven (`src/icon-tab.png` voor het tabblad, `src/icon-touch.png` voor een snelkoppeling op een telefoon; ook Pillow); `build.py` zet beide als data-URL in de pagina. `make_icon.py` schrijft ook de drie pictogrammen van de geïnstalleerde app naar `site/checkers/`. `manifest.webmanifest`, `sw.js` en `.htaccess` in `site/checkers/` zijn met de hand geschreven. De `.htaccess` stuurt ook `Permissions-Policy` (locatie, camera, microfoon en dergelijke staan uit voor deze app), `X-Content-Type-Options` en `Referrer-Policy`. Na een wijziging aan het pictogram eerst `make_icon.py` draaien, dan `build.py`. Uitrollen: de bestanden in `site/checkers/` uploaden naar `public_html/checkers/` (na een wijziging aan de pagina alleen `index.html`).
 
 ## Licentie
 
