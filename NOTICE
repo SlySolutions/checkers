@@ -1,0 +1,7 @@
+SlyCheckers: Copyright (c) 2026 Sly Solutions (https://slysolutions.nl)
+Licensed under CC BY-NC-SA 4.0, see LICENSE. The name "SlyCheckers" and the Sly Solutions logo are not covered by that license.
+
+Third-party components keep their own licenses:
+- Manrope and Space Mono fonts (SIL Open Font License 1.1), inlined in the build.
+
+Everything else is own work: the checkers engine (move generation, search and evaluation), the piece drawings, the sounds, the icon and the share image. The rules are the international draughts rules as published by the World Draughts Federation (FMJD); the perft numbers used to check the move generation are widely published reference values. There is no runtime data source: the page makes no requests.
