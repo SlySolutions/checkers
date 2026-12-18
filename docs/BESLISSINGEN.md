@@ -22,6 +22,7 @@
 | Notatie en uitwisseling in PDN, een stelling als PDN-FEN (`W:W31-50:B1-20`); een slag die eindigt waar hij begon wordt voluit geschreven | PDN is de standaard die damprogramma's lezen. Een rondslag als "38x38" is niet te lezen, de volle route wel | Een eigen notatie |
 | Partij delen via het URL-fragment (`#m=...`), twee tekens per zet | Het fragment wordt nooit naar de server gestuurd; geen opslag nodig. Getest: 80 willekeurig uitgespeelde partijen (beide borden en weggevertje) komen exact terug uit hun link | Opslaan op de server met een code |
 | Eigen getekende stukken (klassiek, pixel, letters); de dam is een schijf met een kroon | Geen afhankelijkheid van systeemlettertypen of sets van derden. Een kroon leest ook klein beter dan twee gestapelde schijven van bovenaf | Unicode-damtekens; een gestapelde schijf |
+| Eigen pictogram: een dam zoals hij op een echt bord staat, twee gestapelde schijven, schuin van boven gezien (amberkleurige bovenkant, oranje zijkanten) op de donkere sitekleur; gemaakt door `src/make_icon.py` (18 december 2026, drie varianten vooraf getoond op 180, 64, 32 en 16 pixels; Sylvester koos deze) | De gestapelde schijven zijn meteen als damspel te herkennen, ook klein. Het pictogram voor tabblad en iPhone zit als data-URL in de pagina, de drie van het manifest zijn losse bestanden | A: de dam uit de pixelstukken met uitgespaarde kroon (leest klein als een gezichtje); C: een enkele schijf met ring (te algemeen) |
 | Thema-sleutel `bb_theme` gedeeld met de andere Sly-apps; eigen opslagsleutel `slycheckers_v1` | Eén themakeuze voor de hele site, en de partij botst niet met die van SlyChess | Eén gedeelde sleutel voor alles |
 | Extra's (denkboom, dreigingskaart, eigen engine, opdrachtregel, 8-bit geluid, grapjes) alleen in het nerd-thema | De gewone thema's blijven rustig; wie nerd kiest wil dit juist zien | Losse instellingen in elk thema |
 | Verwijzingen naar het vak van Sly Solutions alleen als knipoog (first time right in de analyse, poka-yoke en Lean-opdrachten in nerd) | De pagina blijft een damspel; wie het niet zoekt merkt er niets van | Zichtbare tekst of links over de dienstverlening |
@@ -30,8 +31,3 @@
 | `.htaccess` in de eigen map: MIME-type voor het manifest, `no-cache` voor html, manifest en `sw.js`, `Permissions-Policy` met alles uit, `nosniff` en `no-referrer` | Gelijk aan de andere Sly-apps. In de eigen map, de root van de site blijft onaangeroerd | Regels in de `.htaccess` van de root |
 | Geen versienummer op de pagina | De versie staat in git (commit) | Versienummer op de pagina |
 | Licentie CC BY-NC-SA 4.0, naam en logo uitgezonderd | Gelijk aan SlyChess, SlyMath en Sly Weather: meekijken, leren en verder bouwen mag, niet commercieel en met naamsvermelding | MIT; geen licentie |
-
-## Nog open (18 december 2026)
-
-- Pictogram: drie varianten getoond (A dam met kroon uit de pixelstukken, B twee gestapelde schijven, C schijf met ring). In de bestanden staat nu A. Wacht op keuze van Sylvester.
-- Daarna: GitHub, uploaden naar de site, kaart op Sly Lab (eigen gesprek).

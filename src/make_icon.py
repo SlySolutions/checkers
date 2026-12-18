@@ -4,20 +4,30 @@ next to this script. build.py inlines both in the page as data URLs, so they tra
 opened locally. Also writes icon-192.png, icon-512.png and icon-maskable-512.png to ../site/checkers/: the icons that
 manifest.webmanifest names for the installed app.
 
-The drawing: the king of the pixel piece set (the same 12 x 12 grid as MAN_BITS and CROWN_BITS in app.js): an orange
-disc on the dark site colour with the crown cut out of it, and an amber lower edge. Every cell of the grid is a whole
-number of pixels (4 in the tab icon, 10 in the touch icon), so the piece stays sharp, and at 16 pixels in a browser
-tab one cell is exactly one pixel."""
-import os, re
+The drawing: a king as it stands on a real board, two men stacked on top of each other, seen slightly from above:
+an amber top face and orange sides, on the dark site colour. It is drawn on a 12 x 12 grid, like the pixel pieces in
+app.js. Every cell of the grid is a whole number of pixels (4 in the tab icon, 10 in the touch icon), so the drawing
+stays sharp, and at 16 pixels in a browser tab one cell is exactly one pixel."""
+import os
 from PIL import Image, ImageDraw
 H = os.path.dirname(os.path.abspath(__file__))
 BG, ORANGE, AMBER = '#14171B', '#F68712', '#FFB066'
 S = 8                                    # supersample for the round corners of the tab icon
 
-src = open(os.path.join(H, 'app.js'), encoding='utf-8').read()
-grid = lambda name: re.findall(r"'([.#]{12})'", src[src.index('const ' + name):src.index(';', src.index('const ' + name))])
-MAN, CROWN = grid('MAN_BITS'), grid('CROWN_BITS')
-assert len(MAN) == 12 and len(CROWN) == 12, 'pixel pieces not found in app.js'
+# a = top face of the upper man, o = the sides of both men; the dark line between them is the gap of the stack
+KING = ['............',
+        '...aaaaaa...',
+        '.aaaaaaaaaa.',
+        '.aaaaaaaaaa.',
+        '.ooaaaaaaoo.',
+        '.oooooooooo.',
+        '...oooooo...',
+        '.oo......oo.',
+        '.oooooooooo.',
+        '.oooooooooo.',
+        '...oooooo...',
+        '............']
+COLOUR = {'a': AMBER, 'o': ORANGE}
 
 def draw(size, rounded, cell):
     """One icon of size x size pixels. rounded: dark tile with round corners on a transparent ground (browser tab);
@@ -32,8 +42,8 @@ def draw(size, rounded, cell):
     o = (size - 12 * cell) // 2
     for y in range(12):
         for x in range(12):
-            if MAN[y][x] == '#' and CROWN[y][x] != '#':
-                d.rectangle([o + x * cell, o + y * cell, o + (x + 1) * cell - 1, o + (y + 1) * cell - 1], fill=AMBER if y >= 9 else ORANGE)
+            if KING[y][x] != '.':
+                d.rectangle([o + x * cell, o + y * cell, o + (x + 1) * cell - 1, o + (y + 1) * cell - 1], fill=COLOUR[KING[y][x]])
     return im
 
 if __name__ == '__main__':
