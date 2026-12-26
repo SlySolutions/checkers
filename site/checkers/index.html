@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ubTftg3GWYOxMzGrGeVrA6eq2ruJrTo9amtqvC80NSY=' 'sha256-WtgUMO0r6Lzj1Peup6hCOXwLq4PBdjmyn4JMcjjAXIo=' 'sha256-jeLDJ9Blm7yGp8B0LxX0Mc4ub+Ny0Urn2rISMrRX8QE='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ubTftg3GWYOxMzGrGeVrA6eq2ruJrTo9amtqvC80NSY=' 'sha256-t6rLgOajQsafCA5OAHSVFuWWElHluSZ3TZAHfe/pBGI=' 'sha256-jeLDJ9Blm7yGp8B0LxX0Mc4ub+Ny0Urn2rISMrRX8QE='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>SlyCheckers: dammen tegen de computer, zonder dat er iets je browser verlaat</title>
 <meta name="description" content="Dam tegen de computer in zes niveaus, op 100 of 64 velden, met klok, hints en terugnemen. Play checkers (draughts) against the computer. Alles draait in je browser: geen account, geen cookies, geen tracking.">
@@ -38,7 +38,7 @@
   --text:#22282F; --text-2:#5A6470; --line:#D7DBE1;
   --accent:#F68712; --accent-ink:#B85E00; --accent-soft:#FDEBD8;
   --logo-ink:#2D2929; --logo-lg:#BDBCBC;
-  --focus:#1F6FEB; --ok:#2E8B57; --warn:#B36B00; --bad:#C62F3F; --bad-soft:#FBE3E6;
+  --focus:#1F6FEB; --ok:#2E8B57; --warn:#B36B00; --bad:#C62F3F; --xl:#C62F3F; --xh:#FFFFFF; --bad-soft:#FBE3E6;
   --sq-l:#EEF0F3; --sq-d:#A9B3BF; --sq-co:#F4F5F7;
   --pw:#FFFFFF; --pws:#22282F; --pb:#33302F; --pbs:#0B0B0B; --pbd:#D9D9D9; --kw:#F68712; --kb:#F68712;
   --hl-last:rgba(246,135,18,.42); --hl-sel:rgba(246,135,18,.75); --hl-dot:rgba(34,40,47,.34); --hl-near:#F68712;
@@ -56,7 +56,7 @@
     --text:#E7E9EC; --text-2:#A6AEB8; --line:#30363E;
     --accent-ink:#FFB066; --accent-soft:#3A2A18;
     --logo-ink:#E7E9EC; --logo-lg:#3A4048;
-    --ok:#5BD08A; --warn:#FFB066; --bad:#FF6B7A; --bad-soft:#3A1C21;
+    --ok:#5BD08A; --warn:#FFB066; --bad:#FF6B7A; --bad-soft:#3A1C21; --xl:#FF5C6C; --xh:#14171B;
     --sq-l:#8C97A4; --sq-d:#4B5562; --sq-co:#C5CCD4;
     --pw:#FAFAFA; --pws:#14171B; --pb:#101316; --pbs:#B4BCC6; --pbd:#B4BCC6;
     --hl-dot:rgba(10,12,14,.45); --alt2:#5B8DF5; --alt3:#B184F0;
@@ -69,7 +69,7 @@
   --text:#E7E9EC; --text-2:#A6AEB8; --line:#30363E;
   --accent-ink:#FFB066; --accent-soft:#3A2A18;
   --logo-ink:#E7E9EC; --logo-lg:#3A4048;
-  --ok:#5BD08A; --warn:#FFB066; --bad:#FF6B7A; --bad-soft:#3A1C21;
+  --ok:#5BD08A; --warn:#FFB066; --bad:#FF6B7A; --bad-soft:#3A1C21; --xl:#FF5C6C; --xh:#14171B;
   --sq-l:#8C97A4; --sq-d:#4B5562; --sq-co:#C5CCD4;
   --pw:#FAFAFA; --pws:#14171B; --pb:#101316; --pbs:#B4BCC6; --pbd:#B4BCC6;
   --hl-dot:rgba(10,12,14,.45); --alt2:#5B8DF5; --alt3:#B184F0;
@@ -81,7 +81,7 @@
   --text:#9FE8A8; --text-2:#5FAA6A; --line:#1F3A27;
   --accent-ink:#FFB066; --accent-soft:#1E2A14;
   --logo-ink:#9FE8A8; --logo-lg:#16281B;
-  --ok:#5BF07A; --warn:#FFB066; --bad:#FF6B7A; --bad-soft:#2A1416;
+  --ok:#5BF07A; --warn:#FFB066; --bad:#FF6B7A; --bad-soft:#2A1416; --xl:#FF5C6C; --xh:#04120A;
   --sq-l:#1B2E22; --sq-d:#0C1410; --sq-co:#3F7A4A;
   --pw:#9FE8A8; --pws:#04120A; --pb:#F68712; --pbs:#1A0D00; --pbd:#1A0D00; --kw:#04120A; --kb:#1A0D00;
   --hl-last:rgba(95,180,242,.30); --hl-sel:rgba(95,180,242,.60); --hl-dot:rgba(159,232,168,.5); --hl-near:#5FB4F2;
@@ -208,6 +208,19 @@ details.card[open]>summary{margin-bottom:10px}
 .pc.w .tx{fill:var(--kw)}.pc.b .tx{fill:var(--kb)}
 .pc.gone{animation:gone .26s ease-in forwards}
 @keyframes gone{to{opacity:0;transform:scale(.4)}}
+/* Just captured: stays until the next move, faded and crossed out; out of the way when the square is a possible move */
+.pc.out{position:relative}
+.pc.out>svg:first-child{opacity:.42}
+.pc.out .xx{position:absolute;inset:0;filter:none}
+.pc.out .xx path{fill:none;stroke-linecap:round}
+.pc.out .xh{stroke:var(--xh);stroke-width:20}
+.pc.out .xl{stroke:var(--xl);stroke-width:11}
+:root[data-theme="nerd"] .pc.out .xx path{stroke-linecap:butt}
+.sq.tgt .pc.out{visibility:hidden}
+.pc.out.going>svg:first-child{animation:caught .5s ease-out var(--wait,0ms) backwards}
+.pc.out.going .xx{animation:crossed .5s ease-out var(--wait,0ms) backwards}
+@keyframes caught{0%{opacity:1;transform:none}40%{opacity:1;transform:scale(1.12)}}
+@keyframes crossed{0%{opacity:0;transform:scale(1.7)}}
 .sq.lift .ph{opacity:.25}
 .ghost{position:absolute;z-index:8;pointer-events:none;width:calc(100% / var(--n));height:calc(100% / var(--n));left:0;top:0;padding:.8%;transform-origin:center;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35));will-change:transform}
 .arrows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
@@ -419,6 +432,7 @@ footer .sly svg{height:22px;width:26px}
         <div class="fld" style="margin-top:0"><label for="oSound" data-i18n="oSound"></label><input type="checkbox" id="oSound"></div>
         <div class="fld"><label for="oDots" data-i18n="oDots"></label><input type="checkbox" id="oDots"></div>
         <div class="fld"><label for="oMust" data-i18n="oMust"></label><input type="checkbox" id="oMust"></div>
+        <div class="fld"><label for="oCaught" data-i18n="oCaught"></label><input type="checkbox" id="oCaught"></div>
         <div class="fld"><label for="oNums" data-i18n="oNums"></label><input type="checkbox" id="oNums"></div>
         <div class="fld"><label for="oEval" data-i18n="oEval"></label><input type="checkbox" id="oEval"></div>
         <div class="fld"><label for="oArrow" data-i18n="oArrow"></label><input type="checkbox" id="oArrow"></div>
@@ -904,7 +918,7 @@ nl: {
   hintPiece: 'Kijk eens naar je {p} op {s}.', hintUsed: '{n} gebruikt', hintIdle: 'Schuif naar rechts voor meer. De hint blijft staan tot je zet.',
   movesTitle: 'Zetten', copyLink: 'Kopieer link naar deze stand', copyPgn: 'Kopieer PDN', dlPgn: 'Download PDN',
   linkNote: 'De link bevat de hele partij (zetten, klok, niveau). Open hem op elk apparaat om verder te spelen. Er wordt niets opgeslagen op een server.',
-  optTitle: 'Opties', oSound: 'Geluid', oDots: 'Mogelijke zetten tonen', oMust: 'Ring om stukken die moeten slaan', oNums: 'Veldnummers', oEval: 'Evaluatiebalk (wie staat beter)', oSet: 'Stukken', setAuto: 'Volg thema', setClassic: 'Klassiek', setPixel: 'Pixel', setLetters: 'Letter',
+  optTitle: 'Opties', oSound: 'Geluid', oDots: 'Mogelijke zetten tonen', oMust: 'Ring om stukken die moeten slaan', oCaught: 'Laten zien wat geslagen is', wasCaught: 'net geslagen', oNums: 'Veldnummers', oEval: 'Evaluatiebalk (wie staat beter)', oSet: 'Stukken', setAuto: 'Volg thema', setClassic: 'Klassiek', setPixel: 'Pixel', setLetters: 'Letter',
   oFen: 'Stelling (FEN)', copyFen: 'Kopieer FEN', loadFen: 'Laad', badFen: 'Deze stelling is niet geldig voor dit bord.',
   keys: 'Toetsen: <kbd>←</kbd> terug · <kbd>→</kbd> vooruit · <kbd>H</kbd> hint · <kbd>F</kbd> bord draaien. Op het bord: pijltjes en <kbd>Enter</kbd>.',
   boardLbl: 'Dambord', rulesTitle: 'Spelregels',
@@ -969,7 +983,7 @@ en: {
   hintPiece: 'Have a look at your {p} on {s}.', hintUsed: '{n} used', hintIdle: 'Slide right for more. The hint stays until you move.',
   movesTitle: 'Moves', copyLink: 'Copy link to this position', copyPgn: 'Copy PDN', dlPgn: 'Download PDN',
   linkNote: 'The link holds the whole game (moves, clock, level). Open it on any device to continue. Nothing is stored on a server.',
-  optTitle: 'Options', oSound: 'Sound', oDots: 'Show possible moves', oMust: 'Ring around pieces that must capture', oNums: 'Square numbers', oEval: 'Evaluation bar (who is better)', oSet: 'Pieces', setAuto: 'Follow theme', setClassic: 'Classic', setPixel: 'Pixel', setLetters: 'Letter',
+  optTitle: 'Options', oSound: 'Sound', oDots: 'Show possible moves', oMust: 'Ring around pieces that must capture', oCaught: 'Show what was captured', wasCaught: 'just captured', oNums: 'Square numbers', oEval: 'Evaluation bar (who is better)', oSet: 'Pieces', setAuto: 'Follow theme', setClassic: 'Classic', setPixel: 'Pixel', setLetters: 'Letter',
   oFen: 'Position (FEN)', copyFen: 'Copy FEN', loadFen: 'Load', badFen: 'This position is not valid for this board.',
   keys: 'Keys: <kbd>←</kbd> back · <kbd>→</kbd> forward · <kbd>H</kbd> hint · <kbd>F</kbd> flip board. On the board: arrows and <kbd>Enter</kbd>.',
   boardLbl: 'Checkers board', rulesTitle: 'Rules',
@@ -1048,6 +1062,11 @@ function pieceHtml(p) {
   if (set === 'letters') return '<div class="pc ' + c + '"><svg viewBox="0 0 100 100" aria-hidden="true">' + DISC + (k === 2 ? '<text class="tx" x="50" y="69" text-anchor="middle">' + (S.lang === 'nl' ? 'D' : 'K') + '</text>' : '<circle class="rg" cx="50" cy="50" r="31"/>') + '</svg></div>';
   return '<div class="pc ' + c + '"><svg viewBox="0 0 100 100" aria-hidden="true">' + CLASSIC[k] + '</svg></div>';
 }
+/* A piece that was just captured: faded, with a red cross. It stays on the board until the next move. */
+function caughtHtml(p) {
+  const X = 'M29 29 71 71M71 29 29 71';
+  return pieceHtml(p).replace('class="pc', 'class="pc out').replace('</svg></div>', '</svg><svg class="xx" viewBox="0 0 100 100" aria-hidden="true"><path class="xh" d="' + X + '"/><path class="xl" d="' + X + '"/></svg></div>');
+}
 /* Level picture: a pile of one to five men, then a king, then the fox */
 function lvIcon(i) {
   if (i === 7) return FOX;
@@ -1057,7 +1076,7 @@ function lvIcon(i) {
 }
 
 /* ---------- State ---------- */
-const DEF = { lang: (navigator.language || 'nl').toLowerCase().indexOf('nl') === 0 ? 'nl' : 'en', opp: 'cpu', level: 3, color: 'w', size: 10, give: false, clk: '10+0', min: 10, inc: 0, sound: true, dots: true, must: true, nums: true, evalbar: false, coach: false, level2: 5, think: 0, arrow: true, threat: false, secret: false, custom: false, cd: 8, ct: 20, cn: 0, cr: 0, cb: 30, set: 'auto', hd: 1, hc: 1, stats: {} };
+const DEF = { lang: (navigator.language || 'nl').toLowerCase().indexOf('nl') === 0 ? 'nl' : 'en', opp: 'cpu', level: 3, color: 'w', size: 10, give: false, clk: '10+0', min: 10, inc: 0, sound: true, dots: true, must: true, caught: true, nums: true, evalbar: false, coach: false, level2: 5, think: 0, arrow: true, threat: false, secret: false, custom: false, cd: 8, ct: 20, cn: 0, cr: 0, cb: 30, set: 'auto', hd: 1, hc: 1, stats: {} };
 let S = Object.assign({}, DEF), G = null, LM = [], LD = [];
 let animMs = 220, coaching = false, coachEl = null, ready = false, sel = -1, part = [], drag = null, near = -1, ghost = null, thinking = false, turnSeq = 0, hint = null, pre = null, evalW = null, cpuScore = null;
 const clock = { t: [0, 0], last: performance.now(), paused: false };
@@ -1099,8 +1118,8 @@ function buildGame(o) {
   const us = o.us || [];
   for (let i = 0; i < us.length; i++) {
     const m = E.find(us[i]); if (!m) break;
-    const san = E.note(m); E.make(m);
-    plies.push({ fen: E.fen(), m, san, sig: sig(), t: ts[i + 1] ? ts[i + 1].slice() : plies[i].t.slice() });
+    const san = E.note(m), cp = m.caps.map(c => E.at(c)); E.make(m);
+    plies.push({ fen: E.fen(), m, cp, san, sig: sig(), t: ts[i + 1] ? ts[i + 1].slice() : plies[i].t.slice() });
   }
   const n = plies.length - 1;
   return { size, give, plies, cur: Math.max(0, Math.min(o.cur == null ? n : o.cur, n)), opp: o.opp === 'human' ? 'human' : o.opp === 'demo' ? 'demo' : 'cpu', human: o.human === -1 ? -1 : 1, clockOn: !!o.clockOn, min: o.min || 10, inc: o.inc || 0,
@@ -1246,7 +1265,7 @@ function doMove(m, how) {
   const mover = E.side() === 1 ? 0 : 1, san = E.note(m, LD);
   E.make(m);
   if (G.clockOn && G.plies.length > 1) clock.t[mover] += G.inc * 1000;
-  G.plies.push({ fen: E.fen(), m, san, sig: sig(), t: clock.t.slice() }); G.cur++;
+  G.plies.push({ fen: E.fen(), m, cp: capP, san, sig: sig(), t: clock.t.slice() }); G.cur++;
   hint = null; pre = null; sel = -1; part = []; near = -1; clock.last = performance.now();
   LM = E.routes(); LD = E.legal(); judge();
   const crowned = wasMan && Math.abs(E.at(m.to)) === 2;
@@ -1438,20 +1457,21 @@ function paintMarks() {
   }
 }
 function renderBoard(anim) {
-  const k = part.length, cur = curSq(), fly = k > 0 && sel >= 0;
+  const k = part.length, cur = curSq(), fly = k > 0 && sel >= 0, ply = G.plies[G.cur], out = {};
+  if (S.caught && ply.m && !fly) ply.m.caps.forEach((c, i) => { out[c] = ply.cp[i]; });
   for (let s = 0; s < sqEl.length; s++) {
-    const el = sqEl[s], d = disp(s); let p = E.at(s);
+    const el = sqEl[s], d = disp(s); let p = E.at(s); const gone = p ? 0 : out[s] || 0;
     if (fly) { if (s === sel) p = 0; if (s === cur) p = E.at(sel); }
     el.style.gridColumn = d[0] + 1; el.style.gridRow = d[1] + 1;
     el.firstChild.textContent = S.nums ? s + 1 : '';
-    el.lastChild.innerHTML = p ? pieceHtml(p) : '';
-    el.setAttribute('aria-label', (s + 1) + (p ? ', ' + colName(p > 0 ? 1 : -1).toLowerCase() + ' ' + t('pieces')[Math.abs(p)] : ''));
+    el.lastChild.innerHTML = p ? pieceHtml(p) : gone ? caughtHtml(gone) : '';
+    el.setAttribute('aria-label', (s + 1) + (p ? ', ' + colName(p > 0 ? 1 : -1).toLowerCase() + ' ' + t('pieces')[Math.abs(p)] : gone ? ', ' + t('wasCaught') + ': ' + colName(gone > 0 ? 1 : -1).toLowerCase() + ' ' + t('pieces')[Math.abs(gone)] : ''));
     el.classList.remove('lift', 'flash');
   }
   paintMarks();
   if (anim && !matchMedia('(prefers-reduced-motion:reduce)').matches) animate(anim);
 }
-/* The piece hops along the squares it landed on; each captured piece fades as it is passed */
+/* The piece hops along the squares it landed on; each captured piece fades as it is passed, or gets its cross then */
 function animate(an) {
   const m = an.m, rest = m.path.slice(an.skip), start = an.skip ? m.path[an.skip - 1] : m.from, sz = board.clientWidth / NN, to = disp(m.to), dest = sqEl[m.to];
   const pc = dest.lastChild.firstChild, total = animMs * rest.length;
@@ -1464,6 +1484,7 @@ function animate(an) {
   m.caps.forEach((c, i) => {
     if (i < an.skip) return;
     const h = sqEl[c].lastChild, delay = an.slide ? Math.round((i - an.skip + 0.7) * animMs) : 0;
+    if (S.caught) { const x = h.firstChild; if (x) { x.classList.add('going'); x.style.setProperty('--wait', delay + 'ms'); } return; }
     h.innerHTML = pieceHtml(an.capP[i]); const g = h.firstChild;
     g.classList.add('gone'); g.style.animationDelay = delay + 'ms';
     setTimeout(() => { if (g.parentNode === h) h.textContent = ''; }, delay + 300);
@@ -1710,7 +1731,7 @@ function renderSettings() {
   $('#clockCustom').hidden = S.clk !== 'custom';
   $('[data-step="min"] output').textContent = S.min + ' ' + t('minShort'); $('[data-step="inc"] output').textContent = S.inc + ' s'; $('[data-step="hc"] output').textContent = S.hc;
   $('#rngHint').value = S.hd;
-  $('#oSound').checked = S.sound; $('#oDots').checked = S.dots; $('#oMust').checked = S.must; $('#oNums').checked = S.nums; $('#oEval').checked = S.evalbar; $('#cli').placeholder = t('cliPh');
+  $('#oSound').checked = S.sound; $('#oDots').checked = S.dots; $('#oMust').checked = S.must; $('#oCaught').checked = S.caught; $('#oNums').checked = S.nums; $('#oEval').checked = S.evalbar; $('#cli').placeholder = t('cliPh');
   $('#selSet').innerHTML = ['auto', 'classic', 'pixel', 'letters'].map(v => '<option value="' + v + '"' + (v === S.set ? ' selected' : '') + '>' + t('set' + v[0].toUpperCase() + v.slice(1)) + '</option>').join('');
 }
 function applyLang() {
@@ -1860,6 +1881,7 @@ $('#rngHint').oninput = e => { S.hd = +e.target.value; renderHint(); save(); };
 $('#oSound').onchange = e => { S.sound = e.target.checked; save(); if (S.sound) sfx('move'); };
 $('#oDots').onchange = e => { S.dots = e.target.checked; paintMarks(); save(); };
 $('#oMust').onchange = e => { S.must = e.target.checked; paintMarks(); save(); };
+$('#oCaught').onchange = e => { S.caught = e.target.checked; renderBoard(null); save(); };
 $('#oNums').onchange = e => { S.nums = e.target.checked; renderBoard(null); save(); };
 $('#oEval').onchange = e => { S.evalbar = e.target.checked; drawEval(); save(); if (S.evalbar && !job && !thinking) bgEval(); };
 $('#bShare').onclick = shareResult; $('#bWhy').onclick = toggleExplain;

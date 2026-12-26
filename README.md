@@ -14,6 +14,7 @@ Live: **https://slysolutions.nl/checkers/** (since 18 December 2026).
 - Six levels, from Man to King. The low levels look only a move or two ahead and make human-looking mistakes on purpose; the high levels search deeper and take more time. The thinking time of the computer can also be set by hand.
 - Three ways to play: against the computer, two players on one device, or watch mode (computer against computer).
 - Drag or tap to move. Only legal moves are possible. Capturing is compulsory and the capture that takes the most pieces must be played; the page marks the pieces that have to capture. A capture of several pieces is played by tapping the landing squares one after another, and it finishes by itself as soon as only one outcome is left.
+- Captured pieces stay visible until the next move, faded and with a red cross, so a fast capture of several pieces is easy to follow. Can be switched off under Options, also during a game.
 - Clock with the usual presets and a custom time, or no clock.
 - Hints behind a slider, so that not everything is given away at once: which piece, the move, the move with the reply, the plan. One to three suggestions.
 - Take back and forward through the whole game, with branching.

@@ -24,7 +24,7 @@ nl: {
   hintPiece: 'Kijk eens naar je {p} op {s}.', hintUsed: '{n} gebruikt', hintIdle: 'Schuif naar rechts voor meer. De hint blijft staan tot je zet.',
   movesTitle: 'Zetten', copyLink: 'Kopieer link naar deze stand', copyPgn: 'Kopieer PDN', dlPgn: 'Download PDN',
   linkNote: 'De link bevat de hele partij (zetten, klok, niveau). Open hem op elk apparaat om verder te spelen. Er wordt niets opgeslagen op een server.',
-  optTitle: 'Opties', oSound: 'Geluid', oDots: 'Mogelijke zetten tonen', oMust: 'Ring om stukken die moeten slaan', oNums: 'Veldnummers', oEval: 'Evaluatiebalk (wie staat beter)', oSet: 'Stukken', setAuto: 'Volg thema', setClassic: 'Klassiek', setPixel: 'Pixel', setLetters: 'Letter',
+  optTitle: 'Opties', oSound: 'Geluid', oDots: 'Mogelijke zetten tonen', oMust: 'Ring om stukken die moeten slaan', oCaught: 'Laten zien wat geslagen is', wasCaught: 'net geslagen', oNums: 'Veldnummers', oEval: 'Evaluatiebalk (wie staat beter)', oSet: 'Stukken', setAuto: 'Volg thema', setClassic: 'Klassiek', setPixel: 'Pixel', setLetters: 'Letter',
   oFen: 'Stelling (FEN)', copyFen: 'Kopieer FEN', loadFen: 'Laad', badFen: 'Deze stelling is niet geldig voor dit bord.',
   keys: 'Toetsen: <kbd>←</kbd> terug · <kbd>→</kbd> vooruit · <kbd>H</kbd> hint · <kbd>F</kbd> bord draaien. Op het bord: pijltjes en <kbd>Enter</kbd>.',
   boardLbl: 'Dambord', rulesTitle: 'Spelregels',
@@ -89,7 +89,7 @@ en: {
   hintPiece: 'Have a look at your {p} on {s}.', hintUsed: '{n} used', hintIdle: 'Slide right for more. The hint stays until you move.',
   movesTitle: 'Moves', copyLink: 'Copy link to this position', copyPgn: 'Copy PDN', dlPgn: 'Download PDN',
   linkNote: 'The link holds the whole game (moves, clock, level). Open it on any device to continue. Nothing is stored on a server.',
-  optTitle: 'Options', oSound: 'Sound', oDots: 'Show possible moves', oMust: 'Ring around pieces that must capture', oNums: 'Square numbers', oEval: 'Evaluation bar (who is better)', oSet: 'Pieces', setAuto: 'Follow theme', setClassic: 'Classic', setPixel: 'Pixel', setLetters: 'Letter',
+  optTitle: 'Options', oSound: 'Sound', oDots: 'Show possible moves', oMust: 'Ring around pieces that must capture', oCaught: 'Show what was captured', wasCaught: 'just captured', oNums: 'Square numbers', oEval: 'Evaluation bar (who is better)', oSet: 'Pieces', setAuto: 'Follow theme', setClassic: 'Classic', setPixel: 'Pixel', setLetters: 'Letter',
   oFen: 'Position (FEN)', copyFen: 'Copy FEN', loadFen: 'Load', badFen: 'This position is not valid for this board.',
   keys: 'Keys: <kbd>←</kbd> back · <kbd>→</kbd> forward · <kbd>H</kbd> hint · <kbd>F</kbd> flip board. On the board: arrows and <kbd>Enter</kbd>.',
   boardLbl: 'Checkers board', rulesTitle: 'Rules',
@@ -168,6 +168,11 @@ function pieceHtml(p) {
   if (set === 'letters') return '<div class="pc ' + c + '"><svg viewBox="0 0 100 100" aria-hidden="true">' + DISC + (k === 2 ? '<text class="tx" x="50" y="69" text-anchor="middle">' + (S.lang === 'nl' ? 'D' : 'K') + '</text>' : '<circle class="rg" cx="50" cy="50" r="31"/>') + '</svg></div>';
   return '<div class="pc ' + c + '"><svg viewBox="0 0 100 100" aria-hidden="true">' + CLASSIC[k] + '</svg></div>';
 }
+/* A piece that was just captured: faded, with a red cross. It stays on the board until the next move. */
+function caughtHtml(p) {
+  const X = 'M29 29 71 71M71 29 29 71';
+  return pieceHtml(p).replace('class="pc', 'class="pc out').replace('</svg></div>', '</svg><svg class="xx" viewBox="0 0 100 100" aria-hidden="true"><path class="xh" d="' + X + '"/><path class="xl" d="' + X + '"/></svg></div>');
+}
 /* Level picture: a pile of one to five men, then a king, then the fox */
 function lvIcon(i) {
   if (i === 7) return FOX;
@@ -177,7 +182,7 @@ function lvIcon(i) {
 }
 
 /* ---------- State ---------- */
-const DEF = { lang: (navigator.language || 'nl').toLowerCase().indexOf('nl') === 0 ? 'nl' : 'en', opp: 'cpu', level: 3, color: 'w', size: 10, give: false, clk: '10+0', min: 10, inc: 0, sound: true, dots: true, must: true, nums: true, evalbar: false, coach: false, level2: 5, think: 0, arrow: true, threat: false, secret: false, custom: false, cd: 8, ct: 20, cn: 0, cr: 0, cb: 30, set: 'auto', hd: 1, hc: 1, stats: {} };
+const DEF = { lang: (navigator.language || 'nl').toLowerCase().indexOf('nl') === 0 ? 'nl' : 'en', opp: 'cpu', level: 3, color: 'w', size: 10, give: false, clk: '10+0', min: 10, inc: 0, sound: true, dots: true, must: true, caught: true, nums: true, evalbar: false, coach: false, level2: 5, think: 0, arrow: true, threat: false, secret: false, custom: false, cd: 8, ct: 20, cn: 0, cr: 0, cb: 30, set: 'auto', hd: 1, hc: 1, stats: {} };
 let S = Object.assign({}, DEF), G = null, LM = [], LD = [];
 let animMs = 220, coaching = false, coachEl = null, ready = false, sel = -1, part = [], drag = null, near = -1, ghost = null, thinking = false, turnSeq = 0, hint = null, pre = null, evalW = null, cpuScore = null;
 const clock = { t: [0, 0], last: performance.now(), paused: false };
@@ -219,8 +224,8 @@ function buildGame(o) {
   const us = o.us || [];
   for (let i = 0; i < us.length; i++) {
     const m = E.find(us[i]); if (!m) break;
-    const san = E.note(m); E.make(m);
-    plies.push({ fen: E.fen(), m, san, sig: sig(), t: ts[i + 1] ? ts[i + 1].slice() : plies[i].t.slice() });
+    const san = E.note(m), cp = m.caps.map(c => E.at(c)); E.make(m);
+    plies.push({ fen: E.fen(), m, cp, san, sig: sig(), t: ts[i + 1] ? ts[i + 1].slice() : plies[i].t.slice() });
   }
   const n = plies.length - 1;
   return { size, give, plies, cur: Math.max(0, Math.min(o.cur == null ? n : o.cur, n)), opp: o.opp === 'human' ? 'human' : o.opp === 'demo' ? 'demo' : 'cpu', human: o.human === -1 ? -1 : 1, clockOn: !!o.clockOn, min: o.min || 10, inc: o.inc || 0,
@@ -366,7 +371,7 @@ function doMove(m, how) {
   const mover = E.side() === 1 ? 0 : 1, san = E.note(m, LD);
   E.make(m);
   if (G.clockOn && G.plies.length > 1) clock.t[mover] += G.inc * 1000;
-  G.plies.push({ fen: E.fen(), m, san, sig: sig(), t: clock.t.slice() }); G.cur++;
+  G.plies.push({ fen: E.fen(), m, cp: capP, san, sig: sig(), t: clock.t.slice() }); G.cur++;
   hint = null; pre = null; sel = -1; part = []; near = -1; clock.last = performance.now();
   LM = E.routes(); LD = E.legal(); judge();
   const crowned = wasMan && Math.abs(E.at(m.to)) === 2;
@@ -558,20 +563,21 @@ function paintMarks() {
   }
 }
 function renderBoard(anim) {
-  const k = part.length, cur = curSq(), fly = k > 0 && sel >= 0;
+  const k = part.length, cur = curSq(), fly = k > 0 && sel >= 0, ply = G.plies[G.cur], out = {};
+  if (S.caught && ply.m && !fly) ply.m.caps.forEach((c, i) => { out[c] = ply.cp[i]; });
   for (let s = 0; s < sqEl.length; s++) {
-    const el = sqEl[s], d = disp(s); let p = E.at(s);
+    const el = sqEl[s], d = disp(s); let p = E.at(s); const gone = p ? 0 : out[s] || 0;
     if (fly) { if (s === sel) p = 0; if (s === cur) p = E.at(sel); }
     el.style.gridColumn = d[0] + 1; el.style.gridRow = d[1] + 1;
     el.firstChild.textContent = S.nums ? s + 1 : '';
-    el.lastChild.innerHTML = p ? pieceHtml(p) : '';
-    el.setAttribute('aria-label', (s + 1) + (p ? ', ' + colName(p > 0 ? 1 : -1).toLowerCase() + ' ' + t('pieces')[Math.abs(p)] : ''));
+    el.lastChild.innerHTML = p ? pieceHtml(p) : gone ? caughtHtml(gone) : '';
+    el.setAttribute('aria-label', (s + 1) + (p ? ', ' + colName(p > 0 ? 1 : -1).toLowerCase() + ' ' + t('pieces')[Math.abs(p)] : gone ? ', ' + t('wasCaught') + ': ' + colName(gone > 0 ? 1 : -1).toLowerCase() + ' ' + t('pieces')[Math.abs(gone)] : ''));
     el.classList.remove('lift', 'flash');
   }
   paintMarks();
   if (anim && !matchMedia('(prefers-reduced-motion:reduce)').matches) animate(anim);
 }
-/* The piece hops along the squares it landed on; each captured piece fades as it is passed */
+/* The piece hops along the squares it landed on; each captured piece fades as it is passed, or gets its cross then */
 function animate(an) {
   const m = an.m, rest = m.path.slice(an.skip), start = an.skip ? m.path[an.skip - 1] : m.from, sz = board.clientWidth / NN, to = disp(m.to), dest = sqEl[m.to];
   const pc = dest.lastChild.firstChild, total = animMs * rest.length;
@@ -584,6 +590,7 @@ function animate(an) {
   m.caps.forEach((c, i) => {
     if (i < an.skip) return;
     const h = sqEl[c].lastChild, delay = an.slide ? Math.round((i - an.skip + 0.7) * animMs) : 0;
+    if (S.caught) { const x = h.firstChild; if (x) { x.classList.add('going'); x.style.setProperty('--wait', delay + 'ms'); } return; }
     h.innerHTML = pieceHtml(an.capP[i]); const g = h.firstChild;
     g.classList.add('gone'); g.style.animationDelay = delay + 'ms';
     setTimeout(() => { if (g.parentNode === h) h.textContent = ''; }, delay + 300);
@@ -830,7 +837,7 @@ function renderSettings() {
   $('#clockCustom').hidden = S.clk !== 'custom';
   $('[data-step="min"] output').textContent = S.min + ' ' + t('minShort'); $('[data-step="inc"] output').textContent = S.inc + ' s'; $('[data-step="hc"] output').textContent = S.hc;
   $('#rngHint').value = S.hd;
-  $('#oSound').checked = S.sound; $('#oDots').checked = S.dots; $('#oMust').checked = S.must; $('#oNums').checked = S.nums; $('#oEval').checked = S.evalbar; $('#cli').placeholder = t('cliPh');
+  $('#oSound').checked = S.sound; $('#oDots').checked = S.dots; $('#oMust').checked = S.must; $('#oCaught').checked = S.caught; $('#oNums').checked = S.nums; $('#oEval').checked = S.evalbar; $('#cli').placeholder = t('cliPh');
   $('#selSet').innerHTML = ['auto', 'classic', 'pixel', 'letters'].map(v => '<option value="' + v + '"' + (v === S.set ? ' selected' : '') + '>' + t('set' + v[0].toUpperCase() + v.slice(1)) + '</option>').join('');
 }
 function applyLang() {
@@ -980,6 +987,7 @@ $('#rngHint').oninput = e => { S.hd = +e.target.value; renderHint(); save(); };
 $('#oSound').onchange = e => { S.sound = e.target.checked; save(); if (S.sound) sfx('move'); };
 $('#oDots').onchange = e => { S.dots = e.target.checked; paintMarks(); save(); };
 $('#oMust').onchange = e => { S.must = e.target.checked; paintMarks(); save(); };
+$('#oCaught').onchange = e => { S.caught = e.target.checked; renderBoard(null); save(); };
 $('#oNums').onchange = e => { S.nums = e.target.checked; renderBoard(null); save(); };
 $('#oEval').onchange = e => { S.evalbar = e.target.checked; drawEval(); save(); if (S.evalbar && !job && !thinking) bgEval(); };
 $('#bShare').onclick = shareResult; $('#bWhy').onclick = toggleExplain;

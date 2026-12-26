@@ -14,6 +14,7 @@ Live: **https://slysolutions.nl/checkers/** (sinds 18 december 2026).
 - Zes niveaus, van Schijf tot Dam. De lage niveaus kijken maar een of twee zetten vooruit en maken expres menselijke fouten; de hoge niveaus rekenen dieper en nemen meer tijd. De bedenktijd van de computer is ook zelf in te stellen.
 - Drie manieren van spelen: tegen de computer, met twee spelers op één apparaat, of kijkmodus (computer tegen computer).
 - Slepen of tikken. Alleen geldige zetten zijn mogelijk. Slaan is verplicht en de slag die de meeste stukken slaat gaat voor; de pagina wijst aan welke stukken moeten slaan. Een meerslag speel je door de landingsvelden een voor een aan te tikken, en hij maakt zichzelf af zodra er nog maar één uitkomst over is.
+- Geslagen stukken blijven zichtbaar tot de volgende zet, vervaagd en met een rood kruis, zodat een snelle meerslag goed te volgen is. Uit te zetten bij Opties, ook tijdens een partij.
 - Klok met de gebruikelijke standaardtijden en een eigen tijd, of zonder klok.
 - Hints achter een schuifje, zodat niet alles meteen wordt prijsgegeven: welk stuk, de zet, de zet met het antwoord, het plan. Eén tot drie suggesties.
 - Terug en vooruit door de hele partij, ook met een andere voortzetting.

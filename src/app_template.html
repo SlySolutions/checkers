@@ -38,7 +38,7 @@
   --text:#22282F; --text-2:#5A6470; --line:#D7DBE1;
   --accent:#F68712; --accent-ink:#B85E00; --accent-soft:#FDEBD8;
   --logo-ink:#2D2929; --logo-lg:#BDBCBC;
-  --focus:#1F6FEB; --ok:#2E8B57; --warn:#B36B00; --bad:#C62F3F; --bad-soft:#FBE3E6;
+  --focus:#1F6FEB; --ok:#2E8B57; --warn:#B36B00; --bad:#C62F3F; --xl:#C62F3F; --xh:#FFFFFF; --bad-soft:#FBE3E6;
   --sq-l:#EEF0F3; --sq-d:#A9B3BF; --sq-co:#F4F5F7;
   --pw:#FFFFFF; --pws:#22282F; --pb:#33302F; --pbs:#0B0B0B; --pbd:#D9D9D9; --kw:#F68712; --kb:#F68712;
   --hl-last:rgba(246,135,18,.42); --hl-sel:rgba(246,135,18,.75); --hl-dot:rgba(34,40,47,.34); --hl-near:#F68712;
@@ -56,7 +56,7 @@
     --text:#E7E9EC; --text-2:#A6AEB8; --line:#30363E;
     --accent-ink:#FFB066; --accent-soft:#3A2A18;
     --logo-ink:#E7E9EC; --logo-lg:#3A4048;
-    --ok:#5BD08A; --warn:#FFB066; --bad:#FF6B7A; --bad-soft:#3A1C21;
+    --ok:#5BD08A; --warn:#FFB066; --bad:#FF6B7A; --bad-soft:#3A1C21; --xl:#FF5C6C; --xh:#14171B;
     --sq-l:#8C97A4; --sq-d:#4B5562; --sq-co:#C5CCD4;
     --pw:#FAFAFA; --pws:#14171B; --pb:#101316; --pbs:#B4BCC6; --pbd:#B4BCC6;
     --hl-dot:rgba(10,12,14,.45); --alt2:#5B8DF5; --alt3:#B184F0;
@@ -69,7 +69,7 @@
   --text:#E7E9EC; --text-2:#A6AEB8; --line:#30363E;
   --accent-ink:#FFB066; --accent-soft:#3A2A18;
   --logo-ink:#E7E9EC; --logo-lg:#3A4048;
-  --ok:#5BD08A; --warn:#FFB066; --bad:#FF6B7A; --bad-soft:#3A1C21;
+  --ok:#5BD08A; --warn:#FFB066; --bad:#FF6B7A; --bad-soft:#3A1C21; --xl:#FF5C6C; --xh:#14171B;
   --sq-l:#8C97A4; --sq-d:#4B5562; --sq-co:#C5CCD4;
   --pw:#FAFAFA; --pws:#14171B; --pb:#101316; --pbs:#B4BCC6; --pbd:#B4BCC6;
   --hl-dot:rgba(10,12,14,.45); --alt2:#5B8DF5; --alt3:#B184F0;
@@ -81,7 +81,7 @@
   --text:#9FE8A8; --text-2:#5FAA6A; --line:#1F3A27;
   --accent-ink:#FFB066; --accent-soft:#1E2A14;
   --logo-ink:#9FE8A8; --logo-lg:#16281B;
-  --ok:#5BF07A; --warn:#FFB066; --bad:#FF6B7A; --bad-soft:#2A1416;
+  --ok:#5BF07A; --warn:#FFB066; --bad:#FF6B7A; --bad-soft:#2A1416; --xl:#FF5C6C; --xh:#04120A;
   --sq-l:#1B2E22; --sq-d:#0C1410; --sq-co:#3F7A4A;
   --pw:#9FE8A8; --pws:#04120A; --pb:#F68712; --pbs:#1A0D00; --pbd:#1A0D00; --kw:#04120A; --kb:#1A0D00;
   --hl-last:rgba(95,180,242,.30); --hl-sel:rgba(95,180,242,.60); --hl-dot:rgba(159,232,168,.5); --hl-near:#5FB4F2;
@@ -208,6 +208,19 @@ details.card[open]>summary{margin-bottom:10px}
 .pc.w .tx{fill:var(--kw)}.pc.b .tx{fill:var(--kb)}
 .pc.gone{animation:gone .26s ease-in forwards}
 @keyframes gone{to{opacity:0;transform:scale(.4)}}
+/* Just captured: stays until the next move, faded and crossed out; out of the way when the square is a possible move */
+.pc.out{position:relative}
+.pc.out>svg:first-child{opacity:.42}
+.pc.out .xx{position:absolute;inset:0;filter:none}
+.pc.out .xx path{fill:none;stroke-linecap:round}
+.pc.out .xh{stroke:var(--xh);stroke-width:20}
+.pc.out .xl{stroke:var(--xl);stroke-width:11}
+:root[data-theme="nerd"] .pc.out .xx path{stroke-linecap:butt}
+.sq.tgt .pc.out{visibility:hidden}
+.pc.out.going>svg:first-child{animation:caught .5s ease-out var(--wait,0ms) backwards}
+.pc.out.going .xx{animation:crossed .5s ease-out var(--wait,0ms) backwards}
+@keyframes caught{0%{opacity:1;transform:none}40%{opacity:1;transform:scale(1.12)}}
+@keyframes crossed{0%{opacity:0;transform:scale(1.7)}}
 .sq.lift .ph{opacity:.25}
 .ghost{position:absolute;z-index:8;pointer-events:none;width:calc(100% / var(--n));height:calc(100% / var(--n));left:0;top:0;padding:.8%;transform-origin:center;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35));will-change:transform}
 .arrows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
@@ -419,6 +432,7 @@ footer .sly svg{height:22px;width:26px}
         <div class="fld" style="margin-top:0"><label for="oSound" data-i18n="oSound"></label><input type="checkbox" id="oSound"></div>
         <div class="fld"><label for="oDots" data-i18n="oDots"></label><input type="checkbox" id="oDots"></div>
         <div class="fld"><label for="oMust" data-i18n="oMust"></label><input type="checkbox" id="oMust"></div>
+        <div class="fld"><label for="oCaught" data-i18n="oCaught"></label><input type="checkbox" id="oCaught"></div>
         <div class="fld"><label for="oNums" data-i18n="oNums"></label><input type="checkbox" id="oNums"></div>
         <div class="fld"><label for="oEval" data-i18n="oEval"></label><input type="checkbox" id="oEval"></div>
         <div class="fld"><label for="oArrow" data-i18n="oArrow"></label><input type="checkbox" id="oArrow"></div>
